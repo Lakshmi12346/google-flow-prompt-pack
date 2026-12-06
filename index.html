@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Flow Prompt Pack — @aistudiooff</title>
+<style>
+  :root {
+    --bg: linear-gradient(155deg, #EDE7FA 0%, #F7F7FC 48%, #E5F6EE 100%);
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #5A647A;
+    --border: rgba(15, 23, 42, 0.08);
+    --accent: #9F1239;
+    --accent-soft: #FFE4EA;
+    --mint: #0F766E;
+    --mint-soft: #DCFCE7;
+    --blue: #1D4ED8;
+    --blue-soft: #DBEAFE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 72px; }
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.07);
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  h1 { margin: 14px 0 8px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.02em; }
+  .sub { color: var(--muted); max-width: 720px; margin: 0 0 20px; font-size: 16px; }
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .formula-box {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 14px;
+  }
+  .formula-box strong { display: block; margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 26px 0 22px;
+  }
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .tab.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 28px 0 14px;
+  }
+  .section-head h2 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pill {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .pill.photo { background: var(--mint-soft); color: var(--mint); }
+  .pill.video { background: var(--blue-soft); color: var(--blue); }
+  .meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+  .use { font-size: 13px; color: var(--muted); margin: 0; }
+  .prompt-box {
+    background: #F8FAFC;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 13.5px;
+    color: #1E293B;
+    white-space: pre-wrap;
+    flex: 1;
+  }
+  .copy-btn {
+    align-self: flex-start;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .copy-btn:hover { opacity: 0.92; }
+  .copy-btn:active { transform: scale(0.97); }
+  .copy-btn.copied { background: var(--mint); }
+  .hidden { display: none !important; }
+  .blueprint {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 28px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+  }
+  .blueprint ol { margin: 12px 0 0; padding-left: 20px; }
+  .blueprint li { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">@aistudiooff • Google Flow Pack</span>
+      <h1>Google Flow Photo &amp; Video Prompt Pack</h1>
+      <p class="sub">16 curated, style-diverse prompts built for <strong>labs.google/flow</strong> — 8 high-precision <strong>Photo Styles</strong> (Nano Banana / Imagen keyframes &amp; Ingredients) and 8 cinematic <strong>Video Styles</strong> (Veo 3.1 Text-to-Video, Ingredients to Video, Frames to Video &amp; Native Audio).</p>
+      <div class="formula-grid">
+        <div class="formula-box">
+          <strong>Photo Formula (Nano Banana)</strong>
+          Framing &amp; Lens + Subject &amp; Details + Environment + Lighting &amp; Palette + Film/Render Texture + Aspect Ratio
+        </div>
+        <div class="formula-box">
+          <strong>Video Formula (Veo 3.1)</strong>
+          Camera Move &amp; Lens + Subject Action + Ingredient/Frame Anchor + Atmosphere + Native Audio / Spoken Dialogue
+        </div>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-filter="all">All Prompts (16)</button>
+      <button class="tab" data-filter="photo">Photo Styles (8)</button>
+      <button class="tab" data-filter="video">Video Styles (8)</button>
+    </div>
+
+    <section id="photo-sec" data-kind="photo">
+      <div class="section-head">
+        <h2>Part 1 — Different Style Photo Prompts (Nano Banana / Ingredients)</h2>
+      </div>
+      <div class="grid" id="photo-grid"></div>
+    </section>
+
+    <section id="video-sec" data-kind="video">
+      <div class="section-head">
+        <h2>Part 2 — Different Style Video Prompts (Veo 3.1)</h2>
+      </div>
+      <div class="grid" id="video-grid"></div>
+    </section>
+
+    <section class="blueprint">
+      <h2 style="margin:0 0 6px;font-size:20px;">3-Clip Viral Reel Workflow (SceneBuilder)</h2>
+      <ol>
+        <li><strong>Clip 1 — Hook (0s–2.5s):</strong> Generate with <em>Veo 3.1 Fast</em> or a striking <em>Frames to Video</em> morph starting mid-motion.</li>
+        <li><strong>Clip 2 — Consistency Lock (2.5s–5.5s):</strong> Feed up to 3 Photo Pack assets into <em>Ingredients to Video</em>, then use <em>Extend</em> to maintain camera motion.</li>
+        <li><strong>Clip 3 — Clean Payoff (5.5s–8.0s):</strong> Trim dead start frames in <em>SceneBuilder</em>, blend dialogue + native SFX, and export in 9:16.</li>
+      </ol>
+    </section>
+  </div>
+
+<script>
+const PROMPTS = [
+  {
+    kind: "photo",
+    style: "35mm Editorial Street Film",
+    meta: "9:16 • Portra 400",
+    use: "Natural creator portraits, lifestyle openers, human skin realism",
+    prompt: "Candid medium portrait of a young creative standing on a sunlit cobblestone street after rain, shot on a 35mm film camera with Kodak Portra 400 grain, 50mm f/1.8 lens with shallow depth of field, warm golden hour rim light catching hair and jacket fabric, soft natural skin textures, subtle halation on streetlights, editorial street photography, vertical 9:16 framing."
+  },
+  {
+    kind: "photo",
+    style: "Ultra-Clean Commercial Studio",
+    meta: "9:16 or 1:1 • Product Hero",
+    use: "Product Ingredients for zero-drift e-commerce & tech ads",
+    prompt: "Minimalist studio product photography of a frosted matte obsidian wireless earbuds case resting on a sculpted travertine stone pedestal, soft overhead diffused softbox key light with crisp cyan edge rim light, gentle contact shadow, subtle water droplets on stone surface, 85mm macro lens f/4, clean sage-cream backdrop, zero text, ultra-sharp commercial campaign still."
+  },
+  {
+    kind: "photo",
+    style: "Cyber-Noir Neon Rain",
+    meta: "9:16 or 16:9 • Anamorphic",
+    use: "Sci-fi end frames, wet reflection overlays, dramatic night hooks",
+    prompt: "Wide anamorphic cinematic still of a lone courier in a dark waterproof trench coat standing beside a glowing holographic kiosk in a rain-soaked Tokyo alley at midnight, neon magenta and cyan signage reflecting across wet asphalt puddles, atmospheric volumetric mist, horizontal anamorphic lens flare, 35mm lens, moody cyber-noir color grade."
+  },
+  {
+    kind: "photo",
+    style: "Tactile 3D Claymation Miniature",
+    meta: "9:16 • Tilt-Shift",
+    use: "Thumb-stop pattern interrupts & playful explainer intros",
+    prompt: "Handcrafted stop-motion claymation miniature diorama of a tiny cozy filmmaker desk with a miniature glowing monitor, coffee cup, and desk lamp, visible subtle fingerprint textures in pastel matte polymer clay, warm tungsten practical lighting, tilt-shift 50mm macro depth of field, charming tactile aesthetic, vertical 9:16 composition."
+  },
+  {
+    kind: "photo",
+    style: "Brutalist High-Fashion Editorial",
+    meta: "9:16 • 85mm Telephoto",
+    use: "Luxury aesthetic reels, bold shadow-play fashion frames",
+    prompt: "High-fashion editorial full-body photograph of a model wearing an oversized charcoal tailored coat inside a massive raw brutalist concrete atrium, dramatic diagonal shaft of harsh midday sunlight slicing across concrete walls, 85mm telephoto compression, deep sculptural shadows, monochrome slate palette with subtle warm skin highlights."
+  },
+  {
+    kind: "photo",
+    style: "Hand-Painted Anime Pastoral Still",
+    meta: "16:9 or 9:16 • Gouache + Ink",
+    use: "Storytelling visuals, style-transfer bookends in Frames to Video",
+    prompt: "Hand-painted 2D anime background art and character still of a traveler sitting on a quiet mossy train platform overlooking a sunlit turquoise sea, towering luminous cumulus clouds in a cerulean summer sky, lush gouache painted wildflowers swaying beside wooden rails, delicate ink outlines, nostalgic warm afternoon light, cel and watercolor texture."
+  },
+  {
+    kind: "photo",
+    style: "High-Speed Macro Food & Beverage",
+    meta: "9:16 • 100mm Macro",
+    use: "Sensory commercial reels & crisp liquid-splash keyframes",
+    prompt: "Extreme 100mm macro commercial photograph of an amber iced espresso tonic mid-splash inside a fluted crystal glass, suspended citrus zest droplets sparkling in warm golden backlight, fine condensation pearls running down the glass, rich dark walnut surface, razor-sharp frozen droplets with creamy bokeh background, vertical 9:16 frame."
+  },
+  {
+    kind: "photo",
+    style: "Retro 90s Direct-Flash Snapshot",
+    meta: "9:16 • Disposable Film",
+    use: "Nostalgic UGC storytelling, raw authentic night stills",
+    prompt: "Authentic 1998 snapshot photograph of two friends laughing beside a vintage silver hatchback in a neon-lit diner parking lot at night, harsh direct on-camera flash creating crisp foreground illumination and hard shadows behind subjects, slight warm tungsten background cast, subtle 35mm disposable camera grain and natural candid framing."
+  },
+  {
+    kind: "video",
+    style: "Viral FPV Drone Fly-Through",
+    meta: "Veo 3.1 Quality • 9:16",
+    use: "High-retention 0-2s Reel hooks with native wind-to-indoor audio",
+    prompt: "Fast continuous FPV drone fly-through swooping low over misty pine treetops at sunrise, diving smoothly through an open glass pavilion window onto a glowing minimalist creator studio desk where an espresso cup steams in morning sunbeams, crisp motion blur, photorealistic lighting. Audio: rushing wind swooshes cleanly into a muffled indoor room acoustic with a soft ceramic cup clink and calm birdsong outside."
+  },
+  {
+    kind: "video",
+    style: "Consistent Creator Talking-Head",
+    meta: "Ingredients to Video • 9:16",
+    use: "Locks Ingredient 1 (Face) + Ingredient 2 (Room) with native speech",
+    prompt: "Medium close-up vertical 9:16 shot of the character from Ingredient 1 sitting in the modern studio from Ingredient 2, speaking directly to camera with confident natural hand gestures and eye contact, gentle handheld micro-movement slowly pushing in on a 50mm lens, warm key light and soft cyan background accent. Dialogue (natural energetic tone): \"Stop regenerating broken clips—lock your three ingredients first, and every single cut stays consistent.\" Audio: crisp studio vocal clarity, subtle natural room ambience, no background music."
+  },
+  {
+    kind: "video",
+    style: "Day-to-Night Match-Cut Morph",
+    meta: "Frames to Video • Start + End",
+    use: "Seamless orbital transition between two Photo Pack frames",
+    prompt: "Smooth continuous 180-degree orbital camera arc starting on the bright golden-hour street scene from the first frame and seamlessly rotating as sunset deepens into cobalt twilight, streetlights and neon signs flickering alive one by one across wet pavement until locking cleanly onto the exact rain-soaked midnight composition of the end frame. Audio: gentle evening street breeze blending seamlessly into distant rain patter, neon electrical hum, and a smooth rising shimmer transition."
+  },
+  {
+    kind: "video",
+    style: "Luxury Tech / Perfume Macro Arc",
+    meta: "Ingredients to Video • 60fps",
+    use: "High-ticket product commercial B-roll using Product Studio photo",
+    prompt: "Ultra-slow 100mm macro orbital glide around the matte obsidian product from Ingredient 1 resting on dark rippled slate from Ingredient 2, a single precision beam of warm amber light sweeping across the bevelled edges while microscopic mist drifts softly past in slow motion at 60fps aesthetic, rich shallow depth of field. Audio: subtle crystalline glass shimmer, soft low sub-bass swell, and a crisp magnetic latch click at the peak of the light sweep."
+  },
+  {
+    kind: "video",
+    style: "ASMR Lo-Fi Rain Desk Loop",
+    meta: "SceneBuilder Extend • Tripod",
+    use: "Calming background reels & crisp rain ASMR with zero music",
+    prompt: "Locked tripod 50mm medium shot of a warm oak desk beside a tall rain-streaked apartment window at dusk, delicate white steam rising slowly from a ceramic matcha mug beside an open sketchbook and softly glowing amber brass lamp, raindrops tracing slow trails down the glass pane outside with soft blue city bokeh. Audio: realistic steady rain pattering against glass, subtle distant muffled thunder, and faint quiet pen-on-paper scratch. Zero music."
+  },
+  {
+    kind: "video",
+    style: "Anime Sakuga Whip-Pan Action",
+    meta: "Veo 3.1 Quality • 2D Cel",
+    use: "Dynamic anime storytelling, high-energy rooftop chase cuts",
+    prompt: "Hand-drawn 2D anime sakuga action sequence tracking low beside a futuristic rooftop runner vaulting across rain-slick billboards at night, flowing scarf snapping violently in wind, glowing electric sparks erupting beneath boots on impact with dynamic Dutch-angle whip-pan follow-through and painted impact frames. Audio: heavy fabric snap in wind, sharp metallic footstep clangs, crackling electric arc bursts, and intense whoosh on jump."
+  },
+  {
+    kind: "video",
+    style: "12fps Stop-Motion Clay Craft",
+    meta: "Ingredients to Video • 12fps",
+    use: "Tactile explainer intros built from the Claymation Miniature still",
+    prompt: "Charming stop-motion claymation animation rendered at authentic 12fps stepped frame cadence based on the miniature diorama from Ingredient 1, tiny sculpted clay clouds drifting slowly past a cardboard window while a miniature clapperboard snaps shut and tiny glowing paper notes pop upright across the wooden desk surface, warm overhead lamp bounce. Audio: crisp wooden clapperboard snap, soft papery pop sounds, and gentle tactile clay squeak foley."
+  },
+  {
+    kind: "video",
+    style: "Architectural Light Time-Lapse",
+    meta: "Veo 3.1 Quality • 24mm Wide",
+    use: "Atmospheric establishing shots shifting golden hour to blue hour",
+    prompt: "Static tripod 24mm wide architectural time-lapse inside a vast minimalist glass-and-concrete conservatory as crisp afternoon sunbeams sweep rapidly across stone arches, shadows lengthening dramatically while fast-moving clouds race across the skylight glass and shift the room from warm ochre sunlight into cool cobalt blue hour as warm floor uplights glow to life. Audio: subtle rushing time-lapse wind ambience fading smoothly into quiet evening room tone and soft electrical light hum."
+  }
+];
+
+function buildCards() {
+  const photoGrid = document.getElementById("photo-grid");
+  const videoGrid = document.getElementById("video-grid");
+  PROMPTS.forEach((item, idx) => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="pill ${item.kind}">${item.kind === "photo" ? "Photo Style" : "Video Style"}</span>
+        <span class="meta">${item.meta}</span>
+      </div>
+      <h3>${item.style}</h3>
+      <p class="use">${item.use}</p>
+      <div class="prompt-box" id="p-${idx}"></div>
+      <button class="copy-btn" data-target="p-${idx}">Copy Prompt</button>
+    `;
+    card.querySelector(`#p-${idx}`).textContent = item.prompt;
+    (item.kind === "photo" ? photoGrid : videoGrid).appendChild(card);
+  });
+
+  document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => { btn.textContent = "Copy Prompt"; btn.classList.remove("copied"); }, 1400);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById(btn.dataset.target));
+        const sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(range);
+      }
+    });
+  });
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const filter = tab.dataset.filter;
+      document.getElementById("photo-sec").classList.toggle("hidden", filter === "video");
+      document.getElementById("video-sec").classList.toggle("hidden", filter === "photo");
+    });
+  });
+}
+
+buildCards();
+</script>
+</body>
+</html>
